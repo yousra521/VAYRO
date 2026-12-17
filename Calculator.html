@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estimate monthly car installments with AutoPay.">
+  <title>AutoPay | Car Installment Calculator</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><span class="car-icon">🚘</span>AutoPay<span class="brand-dot">.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto gap-lg-3">
+        <li class="nav-item"><a class="nav-link "  href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="Calculator.html">Calculator</a></li>
+        <li class="nav-item"><a class="nav-link "  href="about.html">About</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  <header class="page-header calculator-hero">
+    <div class="container calculator-hero-content">
+      <div class="eyebrow">Plan it before you drive it</div>
+      <h1 class="mt-2">Car Installment <span>Calculator</span></h1>
+      <p class="section-description mb-0">A clear estimate for your next car purchase.</p>
+    </div>
+  </header>
+  <main class="container section-padding">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-7">
+        <section class="calculator-card">
+          <h2>Car details</h2>
+          <p class="section-description mb-4">Fill in the details to calculate your estimate.</p>
+          <form id="calculatorForm" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="carType" class="form-label">Car type</label>
+                <select id="carType" class="form-select" required>
+                  <option value="">Choose type</option>
+                  <option>Sedan</option><option>SUV</option><option>Hatchback</option><option>Coupe</option><option>Pickup</option><option>Other</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="carModel" class="form-label">Car model / make</label>
+                <input id="carModel" class="form-control" type="text" placeholder="e.g. Toyota Corolla" required>
+              </div>
+              <div class="col-12">
+                <label for="carPrice" class="form-label">Car price (EGP)</label>
+                <input id="carPrice" class="form-control" type="number" min="1" step="0.01" placeholder="e.g. 1000000" required>
+              </div>
+              <div class="col-md-6">
+                <label for="downPayment" class="form-label">Down payment (EGP)</label>
+                <input id="downPayment" class="form-control" type="number" min="0" step="0.01" placeholder="e.g. 200000" required>
+              </div>
+              <div class="col-md-6">
+                <label for="duration" class="form-label">Installment duration</label>
+                <select id="duration" class="form-select" required>
+                  <option value="">Choose duration</option>
+                  <option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option><option value="4">4 years</option><option value="5">5 years</option><option value="6">6 years</option><option value="7">7 years</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="interestRateInput" class="form-label">Annual flat interest rate (%)</label>
+                <input id="interestRateInput" class="form-control" type="number" min="0" max="100" step="0.1" value="10" required>
+                <div class="form-text">Default is 10% per year. Change it if your assignment specifies another rate.</div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-pink w-100 mt-4">Calculate installment <span aria-hidden="true">→</span></button>
+            <button type="reset" id="resetButton" class="btn btn-outline-secondary w-100 mt-2">Reset form</button>
+            <div id="formError" class="alert alert-danger mt-3 d-none" role="alert"></div>
+          </form>
+        </section>
+      </div>
+      <div class="col-lg-5">
+        <section class="result-card">
+          <img class="result-car-image" src="https://images.unsplash.com/photo-1723572207655-32057a3f26a0?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=85&amp;w=1000" alt="Pink Porsche 911" loading="lazy">
+          <p class="muted mb-2">Estimated monthly payment</p>
+          <div class="monthly-payment" id="monthlyPayment">EGP 0.00</div>
+          <p class="muted small mt-2 mb-4">Complete the form and calculate to see your estimate.</p>
+          <div class="result-item"><span class="muted">Car</span><span class="result-value" id="resultCar">—</span></div>
+          <div class="result-item"><span class="muted">Car price</span><span class="result-value" id="resultPrice">EGP 0.00</span></div>
+          <div class="result-item"><span class="muted">Down payment</span><span class="result-value" id="resultDown">EGP 0.00</span></div>
+          <div class="result-item"><span class="muted">Financed amount</span><span class="result-value" id="financedAmount">EGP 0.00</span></div>
+          <div class="result-item"><span class="muted">Annual interest rate</span><span class="result-value" id="interestRate">10%</span></div>
+          <div class="result-item"><span class="muted">Total interest</span><span class="result-value" id="totalInterest">EGP 0.00</span></div>
+          <div class="result-item"><span class="muted">Total repayment (incl. down payment)</span><span class="result-value" id="totalAmount">EGP 0.00</span></div>
+          <p class="muted small mt-4 mb-0">This estimate uses a simple annual flat-interest calculation. Real financing offers may include different rates, fees, or terms.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  
+<footer class="site-footer">
+  <div class="container text-center">
+    <span class="brand">AutoPay</span><span> · Car installment calculator</span>
+    <div class="small mt-2">Estimates are for planning purposes and are not a lender offer.</div>
+  </div>
+</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/calculator.js"></script>
+</body>
+</html>
